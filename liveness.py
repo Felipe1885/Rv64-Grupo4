@@ -3,6 +3,7 @@ from backend_api import REGISTERS, CFG, BasicBlock, InstructionLiveness, Livenes
 from ir import defs, uses
 
 def solve_liveness(cfg):
+    """Retorna os conjuntos de VRegs vivos no início e no final de cada bloco."""
     # Para cada bloco, calcula USE e DEF
     block_use = {}
     block_def = {}
@@ -32,7 +33,7 @@ def solve_liveness(cfg):
 
 
 def solve_instruction_liveness(cfg, liveness):
-    """Retorne os conjuntos antes e depois de cada instrução."""
+    """Retorna os conjuntos antes e depois de cada instrução."""
     # Para cada bloco, percorre as instruções de trás para frente salvando os VRegs vivos antes e depois de cada instrução
     before = {}
     after = {}
